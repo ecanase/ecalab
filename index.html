@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECA Lab</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2em;
+      max-width: 600px;
+    }
+    #lang-select {
+      margin-bottom: 1em;
+    }
+    .lang-content {
+      display: none;
+    }
+    .lang-content.active {
+      display: block;
+    }
+    a {
+      color: #0077b5;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <label for="lang-select">Selecciona idioma / Select language / Sélectionnez la langue / Selecciona idioma:</label>
+  <select id="lang-select">
+    <option value="es" selected>Español</option>
+    <option value="ca">Català</option>
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+  </select>
+
+  <div id="content-es" class="lang-content active">
+    <h1>Bienvenido a ECA Lab</h1>
+    <p>Impulsamos a nuestros clientes con soluciones de Inteligencia Artificial a medida.</p>
+    <ul>
+      <li>🔍 Diagnóstico de procesos</li>
+      <li>⚙️ Automatización de tareas</li>
+      <li>🤖 Integración de modelos de lenguaje</li>
+    </ul>
+    <p>Contacto profesional: <a href="https://www.linkedin.com/in/ecanase/" target="_blank" rel="noopener noreferrer">Enric Cañas en LinkedIn</a></p>
+  </div>
+
+  <div id="content-ca" class="lang-content">
+    <h1>Benvingut a ECA Lab</h1>
+    <p>Impulsem als nostres clients amb solucions d'Intel·ligència Artificial a mida.</p>
+    <ul>
+      <li>🔍 Diagnosi de processos</li>
+      <li>⚙️ Automatització de tasques</li>
+      <li>🤖 Integració de models de llenguatge</li>
+    </ul>
+    <p>Contacte professional: <a href="https://www.linkedin.com/in/ecanase/" target="_blank" rel="noopener noreferrer">Enric Cañas a LinkedIn</a></p>
+  </div>
+
+  <div id="content-en" class="lang-content">
+    <h1>Welcome to ECA Lab</h1>
+    <p>We empower our clients with custom Artificial Intelligence solutions.</p>
+    <ul>
+      <li>🔍 Process diagnosis</li>
+      <li>⚙️ Task automation</li>
+      <li>🤖 Language model integration</li>
+    </ul>
+    <p>Professional contact: <a href="https://www.linkedin.com/in/ecanase/" target="_blank" rel="noopener noreferrer">Enric Cañas on LinkedIn</a></p>
+  </div>
+
+  <div id="content-fr" class="lang-content">
+    <h1>Bienvenue chez ECA Lab</h1>
+    <p>Nous aidons nos clients avec des solutions d'intelligence artificielle sur mesure.</p>
+    <ul>
+      <li>🔍 Diagnostic des processus</li>
+      <li>⚙️ Automatisation des tâches</li>
+      <li>🤖 Intégration de modèles de langage</li>
+    </ul>
+    <p>Contact professionnel : <a href="https://www.linkedin.com/in/ecanase/" target="_blank" rel="noopener noreferrer">Enric Cañas sur LinkedIn</a></p>
+  </div>
+
+  <script>
+    const select = document.getElementById('lang-select');
+    const contents = {
+      es: document.getElementById('content-es'),
+      ca: document.getElementById('content-ca'),
+      en: document.getElementById('content-en'),
+      fr: document.getElementById('content-fr')
+    };
+
+    select.addEventListener('change', () => {
+      const lang = select.value;
+      Object.keys(contents).forEach(key => {
+        contents[key].classList.toggle('active', key === lang);
+      });
+    });
+  </script>
+
+</body>
+</html>
